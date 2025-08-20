@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Legacy Ladder™ One Shot Challenge — Admin (No Email)</title>
+<style>
+  :root{
+    --bg:#0b0b11;
+    --panel:#101018;
+    --ink:#f5f5f7;
+    --muted:rgba(245,245,247,.75);
+    --gold:#d4af37;
+    --gold-soft:rgba(212,175,55,.18);
+    --line:rgba(255,255,255,.12);
+    --line-strong:rgba(255,255,255,.18);
+    --danger:#ff5a5f;
+    --success:#38d39f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+      radial-gradient(1200px 600px at 80% -10%, var(--gold-soft), transparent 60%),
+      linear-gradient(180deg, #0a0a10, #0b0b11);
+    color:var(--ink); font: 14px/1.5 Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  }
+  .wrap{max-width:1100px;margin:40px auto;padding:0 18px}
+  .brand{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .brand h1{margin:0;font-weight:900;letter-spacing:.35px;font-size:20px}
+  .badge{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;opacity:.85}
+  .hero{border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative;
+    background:radial-gradient(800px 400px at 90% -10%, var(--gold-soft), transparent 60%),
+    linear-gradient(135deg, #101018 0%, #0c0c13 60%); padding:18px;}
+  .hero .title{font-size:28px;font-weight:900;letter-spacing:.4px;margin:0}
+  .hero .subtitle{opacity:.85;margin-top:4px}
+  .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:14px}
+  .card{border:1px solid var(--line);border-radius:16px;background:var(--panel);
+    box-shadow: 0 20px 60px rgba(0,0,0,.25) inset;}
+  .card .head{display:flex;align-items:center;justify-content:space-between;padding:14px;border-bottom:1px solid var(--line)}
+  .card .body{padding:14px}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--line);font-size:12px;opacity:.9}
+  input,select,textarea,button{background:#0f0f18;color:var(--ink);border:1px solid var(--line-strong);border-radius:10px;padding:10px;}
+  input,select,textarea{width:100%} button{cursor:pointer;font-weight:700}
+  button.primary{background:linear-gradient(180deg,#1b1b26,#12121a);border-color:var(--gold-soft)}
+  button.primary:hover{outline:2px solid var(--gold-soft)}
+  .gate{display:grid;gap:10px}
+  .muted{opacity:.8} .hidden{display:none !important}
+  .chat{display:grid;gap:10px;grid-template-rows:auto auto 1fr auto; min-height:420px;}
+  .chatlog{border:1px solid var(--line);border-radius:12px;padding:12px;height:260px;overflow:auto;
+    background:linear-gradient(180deg,#0f0f18,#0d0d14);}
+  .msg{margin:6px 0;display:flex;gap:10px}
+  .msg .who{min-width:70px;opacity:.7}
+  .msg .bubble{background:#0f0f18;border:1px solid var(--line);padding:10px;border-radius:12px;flex:1}
+  .msg.ceo .bubble{background:rgba(212,175,55,.06);border-color:rgba(212,175,55,.25)}
+  .toolbar{display:flex;gap:10px;align-items:center}
+  .coach{border:1px solid var(--line);border-radius:12px;padding:12px;background:linear-gradient(180deg,#0f0f18,#0e0e16);}
+  .coach .title{font-weight:900;letter-spacing:.3px;margin-bottom:6px}
+  .coach ul{margin:8px 0 0 18px;line-height:1.6}
+  .coach .lux{margin-top:10px;padding:12px;border:1px solid rgba(212,175,55,.28);border-radius:12px;
+    background: linear-gradient(180deg, rgba(212,175,55,.06), rgba(212,175,55,.02));}
+  .gold{color:var(--gold)} .stamp{position:absolute;top:14px;right:14px;border:2px solid var(--gold);color:var(--gold);
+    border-radius:999px;padding:6px 10px;font-weight:900;letter-spacing:.6px;font-size:11px;opacity:.9}
+  /* Admin trainer */
+  #admin-trainer{display:none;margin-top:14px}
+  #admin-trainer .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  details.level{border:1px solid var(--line);border-radius:12px;padding:10px;background:#0f0f18}
+  details.level summary{cursor:pointer;font-weight:800}
+  .timer{display:inline-block;padding:2px 8px;border:1px solid var(--line);border-radius:999px;margin-left:8px;font-size:12px;opacity:.85}
+  table{width:100%;border-collapse:collapse} th,td{border:1px solid var(--line);padding:8px;text-align:left}
+  thead{background:rgba(255,255,255,.04)}
+
+  <style>
+    .stats-strip{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+    .stat-chip{border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:6px 10px;background:#101018}
+    .subtle{opacity:.85}
+  </style>
+
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <h1>Legacy Ladder™ <span class="gold">One Shot Challenge</span></h1>
+      <span class="badge">Ground Zero Academy™</span>
+    </div>
+
+    <div class="hero card">
+      <div class="stamp">CHALLENGE</div>
+      <div class="title">You get one shot. Make it count.</div>
+      <div class="subtitle muted">Enter to pitch the CEO under pressure. Hit all six beats in one go → instant close.</div>
+      <div class="subtitle" style="margin-top:6px"><b>Screenshot your coaching</b> and go viral with <b>#OneShotGZA</b>.</div>
+      <div id="front-stats" class="stats-strip subtle"><span class="subtle">No attempts yet</span></div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="head"><div>Enter the Arena</div><span class="pill">One-Shot Gate</span></div>
+          <div class="body gate" id="email-gate">
+            <input id="studentName" placeholder="Your name"/>
+            <input id="email" type="email" placeholder="Your email"/>
+            <button id="btnStart" class="primary">Start Exam</button>
+            <div class="muted" style="font-size:12px">No retries unless you’re admin.</div>
+          </div>
+          <div class="body hidden" id="input-area">
+            <div class="chat">
+              <div class="toolbar">
+                <span class="pill">Live Simulation</span>
+                <span class="pill" id="statusPill">Status: In Progress</span>
+                <span class="pill" id="attemptTimer">Timer: 10:00</span>
+              </div>
+              <div id="chatlog" class="chatlog"></div>
+              <div>
+                <textarea id="userInput" rows="3" placeholder="Type your pitch... (Pain, Vision, Solution, Cost/ROI, Proof, Close)"></textarea>
+                <div style="display:flex;gap:10px;margin-top:8px">
+                  <button id="btnSend" class="primary">Send</button>
+                  <button id="btnFinish">Finish Attempt</button>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:10px" id="coachWrap" class="coach hidden">
+              <div class="title">Coaching Debrief — How to turn this into a YES</div>
+              <ul id="coachList">
+                <li><b>Pain:</b> name the leak (inconsistent closing) + quantify weekly loss.</li>
+                <li><b>Vision:</b> “every rep like your top performer” → predictable revenue.</li>
+                <li><b>Solution:</b> pressure-tested drills + mentorship + accountability (not scripts).</li>
+                <li><b>Cost/ROI:</b> you’re already paying in missed closes; flip to recovered revenue.</li>
+                <li><b>Proof:</b> real trenches (title loans, roofing, solar, high-ticket).</li>
+                <li><b>Close:</b> direct ask: “Any reason we shouldn’t start today?”</li>
+              </ul>
+              <div class="lux">
+                <b>From Alesia — Ground Zero Academy™</b><br/>
+                Don’t chase perfect; chase pressure-tested. If you missed, good — now you know why.
+                Hit all six beats in one breath. That’s how closers are made.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="head"><div>Admin Panel</div><span class="pill">Coaching Gauntlet (Emails Disabled)</span></div>
+          <div class="body">
+            <div class="muted" style="font-size:12px;margin-bottom:6px"><b>Note:</b> Admin tools are hidden for non‑admins. Email notifications are <u>disabled</u>. The Admin Attempt Log below is the source of truth.</div>
+            <div id="admin-pill" class="pill hidden"></div>
+
+            <div id="admin-trainer">
+              <div class="row" style="margin-bottom:8px">
+                <label>Mode
+                  <select id="train-mode">
+                    <option value="final">Final Exam</option>
+                    <option value="training">Training (Levels)</option>
+                  </select>
+                </label>
+                <label>Persona (typing-only)
+                  <select id="train-persona">
+                    <option value="woman">Woman CEO</option>
+                    <option value="man">Man CEO</option>
+                    <option value="couple">Co-Founders</option>
+                  </select>
+                </label>
+                <span id="persona-pill" class="pill">Typing-only</span>
+              </div>
+
+              <div id="levels-wrap" class="hidden">
+                <details class="level" data-skill="pain" open>
+                  <summary>Pain — Real revenue leak <span class="timer" id="t-pain">5:00</span></summary>
+                  <div class="muted" style="margin-top:6px">Name inconsistency + quantify weekly loss.</div>
+                </details>
+                <details class="level" data-skill="vision">
+                  <summary>Vision — Predictable revenue <span class="timer" id="t-vision">5:00</span></summary>
+                  <div class="muted" style="margin-top:6px">“Every rep like top performer” → stability.</div>
+                </details>
+                <details class="level" data-skill="solution">
+                  <summary>Solution — GZA differentiator <span class="timer" id="t-solution">5:00</span></summary>
+                  <div class="muted" style="margin-top:6px">Pressure-tested drills + mentorship + accountability.</div>
+                </details>
+                <details class="level" data-skill="cost">
+                  <summary>Cost/ROI — Money math <span class="timer" id="t-cost">5:00</span></summary>
+                  <div class="muted" style="margin-top:6px">Flip lost revenue to recovered in 90 days.</div>
+                </details>
+                <details class="level" data-skill="proof">
+                  <summary>Proof — Credibility stack <span class="timer" id="t-proof">5:00</span></summary>
+                  <div class="muted" style="margin-top:6px">Trenches: title loans, roofing, solar, high-ticket.</div>
+                </details>
+                <details class="level" data-skill="close">
+                  <summary>Close — Direct ask <span class="timer" id="t-close">5:00</span></summary>
+                  <div class="muted" style="margin-top:6px">“Any reason we shouldn’t start today?”</div>
+                </details>
+
+                <div class="coach" style="margin-top:10px">
+                  <div class="title">Training Feedback (live)</div>
+                  <div id="train-feedback-body" class="muted"></div>
+                </div>
+              </div>
+
+              <div style="margin-top:10px">
+                <div style="font-weight:900">Emails (auto-collected)</div>
+<div style="margin:6px 0 10px 0;"><button id="btnExportEmails" class="pill" title="Download CSV of emails">⬇️ Download Emails (CSV)</button></div>
+                <div id="admin-email-table" class="muted"><em>None yet</em></div>
+              </div>
+
+              <div style="margin-top:10px">
+                <div style="font-weight:900">Attempt Log (every attempt)</div>
+                <div id="admin-attempt-log" class="muted"><em>None yet</em></div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+<script>
+(function(){
+  // ====== Config ======
+  const ADMIN_EMAIL = "alesiakapadia@playbookandacademy.com";
+  const ATTEMPT_KEY = "gza_attempt_used";
+  const PROF_KEY = "gza_admin_profiles";
+  const ATTEMPT_LOG = "gza_attempt_log";
+  const ATTEMPT_DURATION = 10*60; // 10 minutes
+
+  // ====== State ======
+  let adminMode = false;
+  let finished = false;
+  let passStatus = "failed";
+  let training = false;
+  let attemptId = null;
+  let countdown = null;
+  let timeLeft = ATTEMPT_DURATION;
+  const points = { pain:false, vision:false, solution:false, cost:false, proof:false, close:false };
+
+  // ====== UI Helpers ======
+  const $ = sel => document.querySelector(sel);
+  function show(el){ if(el) el.classList.remove("hidden"); }
+  function hide(el){ if(el) el.classList.add("hidden"); }
+  function msg(who, text, cls=""){
+    const row = document.createElement("div");
+    row.className = "msg "+(who==="CEO"?"ceo":"you")+" "+cls;
+    row.innerHTML = `<div class="who">${who}</div><div class="bubble">${text}</div>`;
+    $("#chatlog").appendChild(row);
+    $("#chatlog").scrollTop = $("#chatlog").scrollHeight;
+  }
+  function system(text){ msg("CEO", text); }
+  function user(text){ msg("You", text); }
+
+  // ====== Scoring ======
+  function analyze(text){
+    const t = (text||"").toLowerCase();
+    if(/[bp]ain|bottleneck|inconsisten|leak|losing|costing|gap/.test(t)) points.pain = true;
+    if(/every\s+rep|top\s+performer|top\s+closer|predictable|stability|repeatable/.test(t)) points.vision = true;
+    if(/ground zero academy|mentorship|live\s*drills?|accountability|pressure[-\s]?tested|one\s+shot|no\s+scripts?/.test(t)) points.solution = true;
+    if(/investment|roi|ads?\s*spend|no\s+extra\s+ad|already\s+paying|six\s+figures|money\s+back\s+in|lost\s+revenue/.test(t)) points.cost = true;
+    if(/title\s*loans?|roofing|solar|high[-\s]?ticket|i'?ve\s+lived|under\s+pressure|system\s+works/.test(t)) points.proof = true;
+    if(/start\s+today|any\s+reason\s+we\s+should(?:n't| not)\s+start|move\s+forward\s+today|ready\s+to\s+start/.test(t)) points.close = true;
+  }
+  function allSix(){ return Object.values(points).every(Boolean); }
+
+  // ====== Pushback Engine ======
+  let stage = 0;
+  const PUSHBACKS = [
+    "What exactly is the <b>real</b> problem you solve here? Don’t say leads or motivation — say the leak.",
+    "Paint me the after-state. Why should I believe revenue becomes <b>predictable</b>?",
+    "Differentiate your method. How is this not another <i>script pack</i>?",
+    "Cost. I’m already spending. Show me the <b>ROI math</b> that makes this a no-brainer.",
+    "Proof. Who has this worked for under pressure — give me real trenches.",
+    "Close me directly. If this works, why not <b>start today</b>?"
+  ];
+
+  function respond(){
+    if(allSix()){
+      passStatus = "passed";
+      system("✅ You got me. Let’s do it — I’m in.");
+      $("#statusPill").textContent = "Status: PASSED";
+      finishExam(true);
+      return;
+    }
+    system(PUSHBACKS[stage % PUSHBACKS.length]);
+    stage++;
+  }
+
+  // ====== Email profiles (local log for counts) ======
+  function loadProfiles(){ try{return JSON.parse(localStorage.getItem(PROF_KEY)||"[]");}catch(e){return [];} }
+  function saveProfiles(v){ try{localStorage.setItem(PROF_KEY, JSON.stringify(v));}catch(e){} }
+  function upsertProfile(entry){
+    const list = loadProfiles();
+    const i = list.findIndex(x=>x.email===entry.email);
+    if(i>=0) list[i] = Object.assign({}, list[i], entry);
+    else list.push(entry);
+    saveProfiles(list);
+    renderEmailTable();
+  }
+  function renderEmailTable(){
+    const map = new Map();
+    loadProfiles().forEach(x => { if(!x.email) return; map.set(x.email, (map.get(x.email)||0)+1); });
+    const box = $("#admin-email-table");
+    if(!box) return;
+    if(!map.size){ box.innerHTML = "<em>None yet</em>"; return; }
+    let rows = "";
+    map.forEach((cnt,email)=>{ rows += `<tr><td>${email}</td><td>${cnt}</td></tr>`; });
+    box.innerHTML = `<table><thead><tr><th>Email</th><th>Attempts</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+
+  // ====== Attempt Log (every attempt) ======
+  function loadAttemptLog(){ try{return JSON.parse(localStorage.getItem(ATTEMPT_LOG)||"[]");}catch(e){return [];} }
+  function saveAttemptLog(v){ try{localStorage.setItem(ATTEMPT_LOG, JSON.stringify(v));}catch(e){} }
+  function renderAttemptLog(){
+    const list = loadAttemptLog();
+    const box = $("#admin-attempt-log");
+    if(!box) return;
+    if(!list.length){ box.innerHTML = "<em>None yet</em>"; return; }
+    const rows = list.map(a => `<tr>
+      <td>${a.name||""}</td>
+      <td>${a.email||""}</td>
+      <td>${a.started_at||""}</td>
+      <td>${a.completed_at||""}</td>
+      <td>${a.status||""}</td>
+    </tr>`).join("");
+    box.innerHTML = `<table><thead><tr><th>Name</th><th>Email</th><th>Started</th><th>Completed</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+  function startAttemptLog(name, email){
+    attemptId = Date.now().toString()+"-"+Math.random().toString(16).slice(2);
+    const list = loadAttemptLog();
+    list.push({ id: attemptId, name, email, started_at: new Date().toISOString(), completed_at: "", status: "in_progress" });
+    saveAttemptLog(list);
+    renderAttemptLog(); renderFrontStats();
+  }
+  function finishAttemptLog(email, status){
+    const list = loadAttemptLog();
+    const idx = list.findIndex(x => x.id === attemptId);
+    if(idx >= 0){
+      list[idx].completed_at = new Date().toISOString();
+      list[idx].status = status || "ended";
+      saveAttemptLog(list);
+      renderAttemptLog(); renderFrontStats();
+    } else {
+      list.push({ id: Date.now().toString(), name: "", email, started_at: "", completed_at: new Date().toISOString(), status: status||"ended" });
+      saveAttemptLog(list);
+      renderAttemptLog(); renderFrontStats();
+    }
+  }
+
+  // ====== Gate & Attempt control ======
+  function lockedOut(){ try{return localStorage.getItem(ATTEMPT_KEY)==="used";}catch(e){return false;} }
+  function lockNow(){ try{localStorage.setItem(ATTEMPT_KEY,"used");}catch(e){} }
+  function startTimer(){
+    timeLeft = ATTEMPT_DURATION;
+    const pill = $("#attemptTimer");
+    if(countdown) clearInterval(countdown);
+    function tick(){
+      const m = Math.floor(timeLeft/60), s = timeLeft%60;
+      if(pill) pill.textContent = "Timer: " + m + ":" + ("0"+s).slice(-2);
+      if(--timeLeft < 0){
+        clearInterval(countdown); countdown = null;
+        finishExam(false);
+      }
+    }
+    tick();
+    countdown = setInterval(tick, 1000);
+  }
+  function startExam(){
+    const name = $("#studentName").value.trim();
+    const email = ($("#email").value||"").trim().toLowerCase();
+    if(!name || !email){ alert("Enter name and email"); return; }
+    // Admin bypass
+    adminMode = (email === ADMIN_EMAIL);
+    if(!adminMode && lockedOut()){ alert("Sorry — this is a one-shot challenge and your attempt is already used."); return; }
+    hide($("#email-gate")); show($("#input-area")); $("#userInput").focus();
+    upsertProfile({ name, email, started_at: new Date().toISOString(), status:"started" });
+    if(adminMode){ $("#admin-pill").classList.remove("hidden"); $("#admin-pill").textContent = "Signed in: "+email; $("#admin-trainer").style.display="block"; }
+    system("You’ve got one shot. Convince me — be exact.");
+    // start 10‑minute log + timer
+    startAttemptLog(name, email); startTimer();
+  }
+  function finishExam(passed=false){
+    if(finished) return; finished = true;
+    passStatus = passed ? "passed" : "failed";
+    $("#statusPill").textContent = "Status: " + (passed? "PASSED":"ENDED");
+    if(!adminMode) lockNow();
+    const email = ($("#email").value||"").trim().toLowerCase();
+    upsertProfile({ email, completed_at: new Date().toISOString(), status: passStatus });
+    finishAttemptLog(email, passStatus);
+    show($("#coachWrap"));
+  }
+
+  // ====== Training (typing-only) ======
+  function setTrainingState(){
+    training = ($("#train-mode").value === "training");
+    if(training){ $("#levels-wrap").classList.remove("hidden"); }
+    else { $("#levels-wrap").classList.add("hidden"); }
+  }
+  function setPersona(){ /* reserved for tone tweaks */ }
+  const DUR = 5*60; const running = {};
+  document.addEventListener("toggle", function(e){
+    if(!training) return;
+    if(e.target && e.target.matches("details.level") && e.target.open){
+      const key = e.target.getAttribute("data-skill");
+      const pill = document.getElementById("t-"+key);
+      if(running[key]) return;
+      let t = DUR;
+      running[key] = setInterval(()=>{
+        const m = Math.floor(t/60), s = t%60;
+        if(pill) pill.textContent = m+':'+('0'+s).slice(-2);
+        if(--t < 0){ clearInterval(running[key]); running[key]=null; if(pill) pill.textContent="Time"; }
+      }, 1000);
+    }
+  }, true);
+
+  
+  function renderFrontStats(){
+    const box = document.getElementById("front-stats");
+    if(!box) return;
+    const list = loadAttemptLog();
+    if(!list.length){ box.innerHTML = '<span class="subtle">No attempts yet</span>'; return; }
+    const total = list.length;
+    const passed = list.filter(a => a.status === 'passed').length;
+    const failed = total - passed;
+    const rate = Math.round((passed/total)*100);
+    box.innerHTML = ''
+      + `<div class="stat-chip">Tried: <b>${total}</b></div>`
+      + `<div class="stat-chip">Wins: <b style="color:#38d39f">${passed}</b></div>`
+      + `<div class="stat-chip">Losses: <b style="color:#ff5a5f">${failed}</b></div>`
+      + `<div class="stat-chip">Win Rate: <b>${rate}%</b></div>`;
+  }
+
+  function exportEmailsCSV(){
+    // Use existing profiles + attempt log for latest status
+    const PROF_KEY = "gza_admin_profiles";
+    function loadProfiles(){ try{return JSON.parse(localStorage.getItem(PROF_KEY)||"[]");}catch(e){return [];} }
+    const attempts = loadAttemptLog();
+    const latest = new Map();
+    attempts.forEach(a => {
+      if(!a.email) return;
+      const prev = latest.get(a.email);
+      if(!prev || (a.completed_at && a.completed_at > prev.completed_at)){
+        latest.set(a.email, a);
+      }
+    });
+    const mapCounts = new Map();
+    loadProfiles().forEach(x => { if(!x.email) return; mapCounts.set(x.email, (mapCounts.get(x.email)||0)+1); });
+    const rows = [["email","attempts","latest_status","last_completed_at"]];
+    mapCounts.forEach((cnt,email)=>{
+      const rec = latest.get(email) || {};
+      rows.push([email, String(cnt), rec.status || "", rec.completed_at || ""]);
+    });
+    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+    const blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "one_shot_emails.csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url), 1200);
+  }
+
+  // ====== Wire UI & Init ======
+  document.getElementById("btnStart").addEventListener("click", startExam);
+  const be=document.getElementById("btnExportEmails"); if(be){ be.addEventListener("click", exportEmailsCSV); }
+  document.getElementById("btnFinish").addEventListener("click", ()=>finishExam(false));
+  document.getElementById("btnSend").addEventListener("click", ()=>{
+    if(finished) return;
+    const val = ($("#userInput").value||"").trim();
+    if(!val) return;
+    user(val); analyze(val); respond(); $("#userInput").value = "";
+  });
+  $("#train-mode").addEventListener("change", setTrainingState);
+  $("#train-persona").addEventListener("change", setPersona);
+
+  // Render tables on load
+  renderEmailTable(); renderAttemptLog(); renderFrontStats(); renderFrontStats();
+
+  // ====== EmailJS disabled (no-op) ======
+  window.sendEmail = async function(eventType){ return Promise.resolve({ disabled:true, eventType }); };
+})();
+</script>
+</body>
+</html>
